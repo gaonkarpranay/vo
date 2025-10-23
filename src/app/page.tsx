@@ -1,103 +1,90 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen">
+      {/* Hero */}
+      <section className="relative">
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1520975934757-33cbdc7347e0?q=80&w=2069&auto=format&fit=crop"
+            alt="Lifestyle tees hero"
+            fill
+            priority
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="relative container py-28 md:py-40 text-white">
+          <h1 className="text-4xl md:text-6xl font-black tracking-tight fade-in-up">
+            Custom Tees for Every Story
+          </h1>
+          <p className="mt-4 max-w-xl text-white/90">
+            Minimal, bold, and built to last. Designed for movement and moments.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/men" className="btn btn-primary elevate">Shop Men</Link>
+            <Link href="/women" className="btn btn-outline">Shop Women</Link>
+            <Link href="/collections" className="btn btn-outline">New Arrivals</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="container py-16">
+        <h2 className="text-2xl font-bold mb-6">Shop by Category</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { href: "/men", title: "Men", img: "https://images.unsplash.com/photo-1520975934757-33cbdc7347e0?q=80&w=1200&auto=format&fit=crop" },
+            { href: "/women", title: "Women", img: "https://images.unsplash.com/photo-1520975929322-38ead4b49a1c?q=80&w=1200&auto=format&fit=crop" },
+            { href: "/collections", title: "Collections", img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop" },
+            { href: "/sale", title: "Sale", img: "https://images.unsplash.com/photo-1520974760502-c51586c110b3?q=80&w=1200&auto=format&fit=crop" }
+          ].map((c) => (
+            <Link key={c.title} href={c.href} className="group relative aspect-[4/5] rounded-xl overflow-hidden elevate">
+              <Image src={c.img} alt={c.title} fill className="object-cover transition scale-105 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              <div className="absolute bottom-3 left-3 text-white font-semibold text-lg">{c.title}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Trending slider */}
+      <section className="container py-4">
+        <div className="flex items-end justify-between mb-4">
+          <h2 className="text-2xl font-bold">Trending Now</h2>
+          <Link href="/collections" className="text-sm hover:text-[var(--accent)]">View all</Link>
+        </div>
+        <div className="relative overflow-x-auto no-scrollbar">
+          <div className="grid auto-cols-[70%] sm:auto-cols-[45%] md:auto-cols-[25%] grid-flow-col gap-4 pb-4">
+            {[1,2,3,4,5,6].map((i) => (
+              <div key={i} className="rounded-xl border border-black/10 overflow-hidden elevate bg-white">
+                <div className="relative aspect-square">
+                  <Image src={`https://images.unsplash.com/photo-1520974760502-c51586c110b3?q=80&w=1000&auto=format&fit=crop`} alt={`Trending ${i}`} fill className="object-cover" />
+                </div>
+                <div className="p-3">
+                  <p className="font-medium">Essential Tee {i}</p>
+                  <p className="text-sm text-black/70">$29</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="container py-16">
+        <h2 className="text-2xl font-bold mb-6">What Customers Say</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {["Best fit ever.", "Quality is amazing.", "Love the color options."].map((t, idx) => (
+            <blockquote key={idx} className="rounded-xl border border-black/10 p-6 bg-white elevate">
+              <p className="text-lg">“{t}”</p>
+              <p className="mt-2 text-sm text-black/70">— Verified Buyer</p>
+            </blockquote>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
